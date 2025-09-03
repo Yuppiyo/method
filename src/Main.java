@@ -9,7 +9,6 @@ public class Main {
         int clientDeviceYear = 2024;
         suggestAppVersion(clientOS, clientDeviceYear);
 
-
         int deliveryDistance = 95;
         int deliveryDays = calculateDeliveryDays(deliveryDistance);
         if (deliveryDays > 0) {
@@ -17,9 +16,7 @@ public class Main {
         } else {
             System.out.println("Доставки нет");
         }
-
     }
-
     public static void printLeapIsYear(int year) {
         if ((year % 4 == 0 && year % 100 != 100) || year % 400 == 0) {
             System.out.println(year + "...  год — високосный год");
@@ -27,8 +24,6 @@ public class Main {
             System.out.println(year + "... год — невисокосный год");
         }
     }
-
-
     public static void suggestAppVersion(int clientOs, int clientDeviceYear) {
         int currentYear = 2024;
         boolean isOldDevice = clientDeviceYear < currentYear;
@@ -48,7 +43,6 @@ public class Main {
             System.out.println("Неизвестная операционная система. Пожалуйста, обновите приложение.");
         }
     }
-
     public static int calculateDeliveryDays(int deliveryDistance) {
         if (deliveryDistance <= 20) {
             return 1;
