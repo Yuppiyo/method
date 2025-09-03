@@ -9,6 +9,7 @@ public class Main {
         int clientDeviceYear = 2024;
         suggestAppVersion(clientOS, clientDeviceYear);
 
+
         int deliveryDistance = 95;
         int deliveryDays = calculateDeliveryDays(deliveryDistance);
         if (deliveryDays > 0) {
@@ -27,19 +28,24 @@ public class Main {
         }
     }
 
+
     public static void suggestAppVersion(int clientOs, int clientDeviceYear) {
         int currentYear = 2024;
         boolean isOldDevice = clientDeviceYear < currentYear;
-
-
-        if (clientOs == 0 && clientDeviceYear < 2015) {
-            System.out.println("Установите облегченную версию приложения для iOS по ссылке");
-        } else if (clientOs == 0 && clientDeviceYear <= 2015) {
-            System.out.println("Установите облегченную версию приложения для iOS по ссылке");
-        } else if (clientOs == 1 && clientDeviceYear < 2015) {
-            System.out.println("Установите облегченную версию приложения для Android по ссылке");
+        if (clientOs == 0) {
+            if (isOldDevice) {
+                System.out.println("Установите облегченную версию приложения для iOS по ссылке");
+            } else {
+                System.out.println("Установите обычную версию приложения для iOS по ссылке");
+            }
+        } else if (clientOs == 1) {
+            if (isOldDevice) {
+                System.out.println("Установите облегченную версию приложения для Android по ссылке");
+            } else {
+                System.out.println("Установите обычную версию приложения для Android по ссылке");
+            }
         } else {
-            System.out.println("Установите облегченную версию приложения для Android по ссылке");
+            System.out.println("Неизвестная операционная система. Пожалуйста, обновите приложение.");
         }
     }
 
@@ -51,7 +57,7 @@ public class Main {
         } else if (deliveryDistance <= 100) {
             return 3;
         } else {
-            return 0; // Доставка свыше 100 км отсутствует
+            return 0;
         }
     }
 }
